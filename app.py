@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import joblib
@@ -6,7 +7,6 @@ from PIL import Image
 
 # ==========================================
 # DIAPREDICT AI 2.0
-# Educational Synthetic ML Demonstration
 # ==========================================
 
 st.set_page_config(
@@ -16,7 +16,7 @@ st.set_page_config(
 )
 
 # ==========================================
-# LOAD NEW MODEL
+# LOAD MODEL
 # ==========================================
 
 @st.cache_resource
@@ -42,31 +42,45 @@ def load_model():
 try:
     model, features, numeric_features, categorical_features, categories = load_model()
 except Exception as e:
-    st.error("Unable to load the new model.")
+    st.error("Unable to load the model.")
     st.code(str(e))
     st.stop()
 
 
 # ==========================================
-# GLOBAL DESIGN: LARGER TEXT + WIDER LAYOUT
+# GLOBAL DESIGN
 # ==========================================
 
 st.markdown(
     """
     <style>
-    .block-container { max-width: 1500px; padding: 2rem 3rem 3rem 3rem; }
-    html, body, [class*="css"] { font-size: 18px; }
-    p, label, .stMarkdown, .stText, .stCaption { font-size: 18px !important; }
+    .block-container {
+        max-width: 1500px;
+        padding: 2rem 3rem 3rem 3rem;
+    }
+
+    html, body, [class*="css"] {
+        font-size: 18px;
+    }
+
+    p, label, .stMarkdown, .stText, .stCaption {
+        font-size: 18px !important;
+    }
+
     h1 { font-size: 2.5rem !important; }
     h2 { font-size: 2rem !important; }
     h3 { font-size: 1.5rem !important; }
+
     div[data-testid="stMetric"] {
         border: 1px solid rgba(128,128,128,0.45);
         border-radius: 12px;
         padding: 18px;
         background: rgba(128,128,128,0.06);
     }
-    div[data-testid="stVerticalBlockBorderWrapper"] { border-radius: 12px; }
+
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        border-radius: 12px;
+    }
     </style>
     """,
     unsafe_allow_html=True
@@ -85,7 +99,6 @@ if "logged_in" not in st.session_state:
 # LOGIN PAGE
 # ==========================================
 
-
 if not st.session_state.logged_in:
 
     st.title("🩺 DiaPredict AI")
@@ -95,6 +108,7 @@ if not st.session_state.logged_in:
     st.write("Enter your details to explore the educational dashboard.")
 
     with st.form("login_form"):
+
         username = st.text_input(
             "Email or Username",
             placeholder="Enter your email or username"
@@ -103,32 +117,32 @@ if not st.session_state.logged_in:
         password = st.text_input(
             "Password",
             type="password",
-            placeholder="Enter a demo password"
+            placeholder="Enter your password"
         )
 
         login_button = st.form_submit_button("Login")
 
     st.caption(
-        "Demo login only. This is not a secure authentication system. "
+        "Project access only. This is not a secure authentication system. "
         "Do not enter real passwords or sensitive information."
     )
 
     if login_button:
+
         if username.strip() and password.strip():
             st.session_state.logged_in = True
             st.session_state.username = username
             st.rerun()
+
         else:
             st.warning("Please enter both username and password.")
 
     st.stop()
 
 
-
 # ==========================================
 # MAIN DASHBOARD
 # ==========================================
-
 
 st.sidebar.title("🩺 DiaPredict AI")
 st.sidebar.write("Educational Health Awareness Platform")
@@ -155,7 +169,6 @@ if st.sidebar.button("Logout"):
     st.rerun()
 
 
-
 # ==========================================
 # HOME DASHBOARD
 # ==========================================
@@ -164,6 +177,7 @@ if page == "Home Dashboard":
 
     st.title("Welcome to DiaPredict AI 2.0")
     st.subheader("An AI-Based Educational Diabetes Awareness Prototype")
+
     st.write(
         "DiaPredict AI is a student-developed project that demonstrates "
         "how machine learning can process health-related information "
@@ -171,41 +185,59 @@ if page == "Home Dashboard":
     )
 
     c1, c2, c3 = st.columns(3)
+
     with c1:
         with st.container(border=True):
-            st.metric("Dataset Records", "1,000")
+            st.metric("Dataset Records", "786")
+
     with c2:
         with st.container(border=True):
             st.metric("Input Variables", "12")
+
     with c3:
         with st.container(border=True):
             st.metric("Model", "Logistic Regression")
 
     st.divider()
+
     st.subheader("Explore the Platform")
+
     col1, col2 = st.columns(2)
 
     with col1:
+
         with st.container(border=True):
             st.subheader("Health Assessment")
             st.write("Enter sample measurements and observations.")
+
         with st.container(border=True):
             st.subheader("Diabetes Awareness")
             st.write("Understand diabetes and its different types.")
 
     with col2:
+
         with st.container(border=True):
             st.subheader("Age Group Information")
-            st.write("Explore diabetes-related health considerations across ages.")
+            st.write(
+                "Explore diabetes-related health considerations across ages."
+            )
+
         with st.container(border=True):
             st.subheader("About the Project")
             st.write("Learn about the technology and methodology.")
 
 
+# ==========================================
+# HEALTH ASSESSMENT
+# ==========================================
+
 elif page == "Health Assessment":
 
     st.title("Health Assessment")
-    st.write("Enter sample information for the educational AI demonstration.")
+
+    st.write(
+        "Enter sample information for an educational model assessment."
+    )
 
     st.info(
         "You can use fictional sample values. Do not enter another person's "
@@ -219,6 +251,7 @@ elif page == "Health Assessment":
         col1, col2 = st.columns(2)
 
         with col1:
+
             age = st.number_input(
                 "Age (years)",
                 min_value=1,
@@ -235,6 +268,7 @@ elif page == "Health Assessment":
             )
 
         with col2:
+
             height = st.number_input(
                 "Height (cm)",
                 min_value=80.0,
@@ -262,7 +296,7 @@ elif page == "Health Assessment":
         )
 
         st.caption(
-            "Pregnancy is recorded only as a dataset demonstration input. "
+            "Pregnancy is recorded as a model input. "
             "It does not establish gestational diabetes."
         )
 
@@ -275,7 +309,7 @@ elif page == "Health Assessment":
             ("Numbness_Tingling_Pain", "Numbness / Tingling / Pain"),
             ("Slow_Healing_Wounds_Sores", "Slow-Healing Wounds and Sores"),
             ("Skin_Tags_Acrochordons", "Skin Tags (Acrochordons)"),
-            ("Acanthosis_Nigricans", "Acanthosis Nigricans"),
+            ("Acanthosis_Nigricans", "Skin Pigmentation"),
             ("Hand_Mobility_Changes", "Hand Mobility Changes"),
             ("Vision_Shifts", "Vision Shifts")
         ]
@@ -315,77 +349,119 @@ elif page == "Health Assessment":
             columns=features
         )
 
-        
         try:
+
             prediction = model.predict(row)[0]
 
             st.divider()
             st.subheader("Your Assessment Result")
-            st.success("Your sample information has been processed successfully.")
+
+            st.success(
+                "Your sample information has been processed successfully."
+            )
 
             st.markdown("### What the model returned")
+
             st.write(
                 f"The model placed this sample in **Class {prediction}** "
-                "of its synthetic demonstration dataset."
+                "based on the outcome classes represented in its training data."
             )
 
             if hasattr(model, "predict_proba"):
+
                 probabilities = model.predict_proba(row)[0]
 
                 if 1 in list(model.classes_):
+
                     class_index = list(model.classes_).index(1)
-                    class_1_score = float(probabilities[class_index]) * 100
+
+                    class_1_score = float(
+                        probabilities[class_index]
+                    ) * 100
 
                     if class_1_score >= 50:
                         score_color = "#dc3545"
                         score_label = "Higher model score"
+
                     else:
                         score_color = "#198754"
                         score_label = "Lower model score"
 
                     st.markdown(
                         f"""
-                        <div style="border:2px solid {score_color}; border-radius:14px;
-                                    padding:20px; margin:12px 0;">
-                            <div style="font-size:1.1rem; font-weight:600;">
-                                Class 1 model score
+                        <div style="
+                            border:2px solid {score_color};
+                            border-radius:14px;
+                            padding:20px;
+                            margin:12px 0;
+                        ">
+                            <div style="
+                                font-size:1.1rem;
+                                font-weight:600;
+                            ">
+                                Model-estimated probability
                             </div>
-                            <div style="color:{score_color}; font-size:2.6rem;
-                                        font-weight:750; margin:6px 0;">
+
+                            <div style="
+                                color:{score_color};
+                                font-size:2.6rem;
+                                font-weight:750;
+                                margin:6px 0;
+                            ">
                                 {class_1_score:.2f}%
                             </div>
-                            <div style="font-size:1rem;">{score_label}</div>
+
+                            <div style="font-size:1rem;">
+                                {score_label}
+                            </div>
                         </div>
                         """,
                         unsafe_allow_html=True
                     )
-                    st.progress(min(max(class_1_score / 100, 0.0), 1.0))
-                    st.write(
-                        "This percentage is the model's score for synthetic "
-                        "Class 1. It is **not a person's diabetes-risk percentage**, "
-                        "a clinical probability, or a diagnosis."
+
+                    st.progress(
+                        min(max(class_1_score / 100, 0.0), 1.0)
                     )
+
+                    st.write(
+                        "It is a probability as per our dataset from the "
+                        "Pima Indians Diabetes Database. This is a model "
+                        "estimate, not a confirmed medical diagnosis."
+                    )
+
                 else:
+
                     st.info(
-                        "The model does not contain a Class 1 output, so a "
-                        "Class 1 score cannot be displayed."
+                        "The model does not contain a Class 1 output, "
+                        "so a Class 1 probability cannot be displayed."
                     )
 
             st.markdown("### Diabetes type")
+
             st.write(
                 "The current model cannot identify Type 1, Type 2, or "
-                "gestational diabetes. It only predicts the synthetic "
-                "classes used in its training dataset."
+                "gestational diabetes. It predicts only the outcome "
+                "classes represented in its training data."
             )
 
             with st.expander("View submitted sample details"):
+
                 for column in row.columns:
-                    st.write(f"**{column}:** {row.iloc[0][column]}")
+
+                    display_column = (
+                        "Skin Pigmentation"
+                        if column == "Acanthosis_Nigricans"
+                        else column
+                    )
+
+                    st.write(
+                        f"**{display_column}:** {row.iloc[0][column]}"
+                    )
 
         except Exception as e:
+
             st.error("Prediction could not be generated.")
             st.code(str(e))
-
 
 
 # ==========================================
@@ -406,6 +482,7 @@ elif page == "Diabetes Awareness":
     st.subheader("Types of Diabetes")
 
     with st.expander("Type 1 Diabetes"):
+
         st.write(
             "Type 1 diabetes is an autoimmune condition in which "
             "the immune system attacks insulin-producing cells "
@@ -414,6 +491,7 @@ elif page == "Diabetes Awareness":
         )
 
     with st.expander("Type 2 Diabetes"):
+
         st.write(
             "Type 2 diabetes occurs when the body does not use "
             "insulin effectively or does not produce enough "
@@ -422,6 +500,7 @@ elif page == "Diabetes Awareness":
         )
 
     with st.expander("Gestational Diabetes"):
+
         st.write(
             "Gestational diabetes develops during pregnancy. "
             "It requires appropriate medical monitoring and "
@@ -466,6 +545,7 @@ elif page == "Diabetes Across Age Groups":
     )
 
     with st.expander("Children and Adolescents"):
+
         st.write(
             "Type 1 diabetes is commonly diagnosed during childhood "
             "or adolescence, although it can occur at any age. "
@@ -474,6 +554,7 @@ elif page == "Diabetes Across Age Groups":
         )
 
     with st.expander("Young Adults"):
+
         st.write(
             "Diabetes may occur in young adulthood. Type 1 and "
             "Type 2 diabetes have different causes. Family history, "
@@ -482,6 +563,7 @@ elif page == "Diabetes Across Age Groups":
         )
 
     with st.expander("Middle-Aged Adults"):
+
         st.write(
             "Type 2 diabetes is frequently diagnosed during adulthood. "
             "Routine health checks can help identify elevated blood "
@@ -489,6 +571,7 @@ elif page == "Diabetes Across Age Groups":
         )
 
     with st.expander("Older Adults"):
+
         st.write(
             "Older adults may experience additional health concerns "
             "alongside diabetes, including cardiovascular conditions, "
@@ -502,19 +585,19 @@ elif page == "Diabetes Across Age Groups":
 
 
 # ==========================================
-# ABOUT THE PROJECT
+# LAB REPORT OCR
 # ==========================================
 
 elif page == "Lab Report OCR":
 
     st.title("🔬 Lab Report OCR Scanner")
+
     st.write(
         "Upload a sample laboratory report image to extract selected text."
     )
 
     st.info(
-        "Educational demonstration only. Use fictional sample reports, "
-        "not private medical documents."
+        "Use fictional sample reports, not private medical documents."
     )
 
     uploaded_file = st.file_uploader(
@@ -527,14 +610,20 @@ elif page == "Lab Report OCR":
         image = Image.open(uploaded_file).convert("RGB")
 
         st.write("**Uploaded sample report:**")
-        st.image(image, use_container_width=True)
+
+        st.image(
+            image,
+            use_container_width=True
+        )
 
         if st.button("Extract Report Text"):
 
             try:
+
                 extracted_text = pytesseract.image_to_string(image)
 
                 st.subheader("Extracted Text")
+
                 st.text_area(
                     "OCR Output",
                     extracted_text,
@@ -551,10 +640,15 @@ elif page == "Lab Report OCR":
                     lower_line = line.lower()
 
                     if "hba1c" in lower_line or "a1c" in lower_line:
+
                         st.write("**HbA1c:**", line)
                         hba1c_found = True
 
-                    if "fasting glucose" in lower_line or "fasting blood glucose" in lower_line:
+                    if (
+                        "fasting glucose" in lower_line
+                        or "fasting blood glucose" in lower_line
+                    ):
+
                         st.write("**Fasting Glucose:**", line)
                         glucose_found = True
 
@@ -571,12 +665,19 @@ elif page == "Lab Report OCR":
                 )
 
             except Exception as e:
+
                 st.error("OCR extraction failed.")
                 st.code(str(e))
+
+
+# ==========================================
+# LIFESTYLE & WELLNESS
+# ==========================================
 
 elif page == "Lifestyle & Wellness":
 
     st.title("🌿 Lifestyle & Wellness")
+
     st.write(
         "Explore general wellness habits that support a healthy lifestyle."
     )
@@ -593,6 +694,7 @@ elif page == "Lifestyle & Wellness":
     col1, col2 = st.columns(2)
 
     with col1:
+
         st.write("**Healthy food choices**")
         st.write("- Include vegetables and seasonal fruits.")
         st.write("- Choose whole grains where possible.")
@@ -600,6 +702,7 @@ elif page == "Lifestyle & Wellness":
         st.write("- Enjoy a variety of foods in balanced portions.")
 
     with col2:
+
         st.write("**Healthy eating habits**")
         st.write("- Eat regular, balanced meals.")
         st.write("- Drink water throughout the day.")
@@ -613,6 +716,7 @@ elif page == "Lifestyle & Wellness":
     st.write(
         "Regular, enjoyable movement can support general health and wellbeing."
     )
+
     st.write("- Walking, cycling or dancing.")
     st.write("- Playing an outdoor sport.")
     st.write("- Taking comfortable movement breaks.")
@@ -646,6 +750,10 @@ elif page == "Lifestyle & Wellness":
     st.write("- Seek professional medical advice for health concerns.")
 
 
+# ==========================================
+# ABOUT THE PROJECT
+# ==========================================
+
 elif page == "About the Project":
 
     st.title("About DiaPredict AI")
@@ -677,21 +785,18 @@ elif page == "About the Project":
     st.subheader("Dataset Information")
 
     st.write(
-        "The model was trained using 1,000 artificially generated "
-        "educational records. Its outcome labels were generated "
-        "using a synthetic teaching rule rather than verified "
-        "clinical diagnoses."
+        "The model uses secondary data sourced from the Pima Indians "
+        "Diabetes Database, accessed through Kaggle. The dataset used "
+        "for this project contains 786 records."
     )
 
-    st.subheader("Project Limitations")
+    st.subheader("Project Limitation")
 
     st.write(
-        "The synthetic dataset does not represent real patients. "
-        "The model's evaluation results cannot establish real-world "
-        "medical accuracy or reliability. The system is intended "
-        "only for demonstrating a machine-learning workflow."
+        "The project is based on secondary data from the Pima Indians "
+        "Diabetes Database. The model's results reflect patterns in "
+        "this dataset and should not be interpreted as a medical diagnosis."
     )
-
 
 
 # ==========================================
@@ -702,13 +807,13 @@ st.divider()
 
 st.markdown(
     """
-    <div style="border-top:1px solid rgba(128,128,128,0.45);
-                padding-top:16px; margin-top:24px; text-align:center;">
-        <strong>Project Disclaimer:</strong> DiaPredict AI is an educational
-        demonstration trained on synthetic data. Its model scores are not
-        actual diabetes-risk percentages, medical advice, or a diagnosis.
-        It cannot identify a person's diabetes type. Consult a qualified
-        healthcare professional for medical concerns.
+    <div style="
+        border-top:1px solid rgba(128,128,128,0.45);
+        padding-top:16px;
+        margin-top:24px;
+        text-align:center;
+    ">
+        <strong>DiaPredict AI 2.0</strong>
         <br><br>
         © 2026 DiaPredict AI | Student Educational Project
     </div>
